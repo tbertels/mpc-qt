@@ -1548,8 +1548,11 @@ void MainWindow::showAlwaysOnTopWindow(bool show)
         return;
     if (!alwaysOnTopWindow)
         createAlwaysOnTopWindow();
-    if (alwaysOnTopWindow)
+    if (alwaysOnTopWindow) {
+        alwaysOnTopWindow->setScreen(screen());
+        alwaysOnTopWindow->move(screen()->availableGeometry().topLeft());
         alwaysOnTopWindow->setVisible(show);
+    }
 }
 
 QPixmap MainWindow::renderPixmapFromSvg(const QString &path) const
