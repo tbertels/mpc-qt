@@ -13,9 +13,19 @@ runs:
   - name: Run mpc-qt and open a file if provided
     run: ${{ env.EXEDIR }}mpc-qt.exe ${{ inputs.filename }} &
     shell: msys2 {0}
-  - name: wait 5 seconds
-    run:  sleep 5
+
+  - name: Wait up to 60 seconds for mpc-qt to start
+    run: |
+      for i in $(seq 1 60); do
+        if ps | grep -q mpc-qt; then
+          echo "mpc-qt started after about ${i}s"
+          break
+        fi
+        sleep 1
+      done
+      echo "mpc-qt is still not running after 60s"
     shell: bash
+
   - name: check that mpc-qt is running
     uses: ./.github/actions/windows/commands/check_if_running
     with:
