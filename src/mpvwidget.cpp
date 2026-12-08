@@ -642,7 +642,7 @@ void MpvObject::setLoopPoints(double first, double end)
 void MpvObject::setAudioTrack(int64_t id)
 {
     if (id == -1)
-        setMpvPropertyVariant("aid", 1);
+        setMpvPropertyVariant("aid", "auto");
     else
         setMpvPropertyVariant("aid", qlonglong(id));
     emit audioTrackSet(id);
