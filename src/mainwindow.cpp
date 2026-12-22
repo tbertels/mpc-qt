@@ -1532,12 +1532,12 @@ void MainWindow::raiseWindow()
 void MainWindow::createAlwaysOnTopWindow()
 {
     alwaysOnTopWindow = new QWidget();
-    alwaysOnTopWindow->setGeometry(0, 0, 1, 1);
+    alwaysOnTopWindow->setGeometry(0, 0, 50, 50);
     alwaysOnTopWindow->setWindowFlag(Qt::WindowStaysOnTopHint);
     alwaysOnTopWindow->setWindowFlag(Qt::Tool);
     alwaysOnTopWindow->setWindowFlag(Qt::WindowDoesNotAcceptFocus);
-    alwaysOnTopWindow->setWindowFlag(Qt::FramelessWindowHint);
-    alwaysOnTopWindow->setAttribute(Qt::WA_TranslucentBackground);
+    // alwaysOnTopWindow->setWindowFlag(Qt::FramelessWindowHint);
+    // alwaysOnTopWindow->setAttribute(Qt::WA_TranslucentBackground);
     alwaysOnTopWindow->setAttribute(Qt::WA_QuitOnClose, false);
 }
 
