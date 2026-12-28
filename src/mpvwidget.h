@@ -350,6 +350,7 @@ private:
     static void render_update(void *ctx);
     void maybeUpdate();
     void renderFrame();
+    long createRenderTarget();
     void resizeSwapChain();
     void self_playbackStarted();
 
@@ -358,7 +359,9 @@ private:
     mpv_render_context *render = nullptr;
     LogoDrawer *logo = nullptr;
     MpvD3dLogoOverlay *logoOverlay = nullptr;
-    bool drawLogo = false;
+    bool drawLogo = true;
+    bool waitForRenderUpdate = false;
+    bool renderUpdateReceived = false;
     bool renderErrorLogged = false;
 };
 #endif

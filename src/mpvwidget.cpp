@@ -58,6 +58,7 @@ struct MpvD3dWidget::D3dState {
     ComPtr<ID3D11Device> device;
     ComPtr<ID3D11DeviceContext> context;
     ComPtr<IDXGISwapChain> swapChain;
+    ComPtr<ID3D11RenderTargetView> renderTarget;
 };
 
 class MpvD3dLogoOverlay : public QWidget
@@ -1444,7 +1445,8 @@ MpvD3dWidget::MpvD3dWidget(MpvObject *object, QWidget *parent)
     connect(logo, &LogoDrawer::logoSize,
             mpvObject, &MpvObject::logoSizeChanged);
     logoOverlay = new MpvD3dLogoOverlay(logo, this);
-    logoOverlay->hide();
+    logoOverlay->setGeometry(rect());
+    logoOverlay->show();
 
     connect(mpvObject, &MpvObject::playbackStarted,
             this, &MpvD3dWidget::self_playbackStarted);
@@ -1493,6 +1495,7 @@ void MpvD3dWidget::initMpv()
     throwOnD3dFailure(factory->CreateSwapChain(d3d->device.Get(), &swapChainDesc,
                                                &d3d->swapChain),
                       "IDXGIFactory::CreateSwapChain");
+    throwOnD3dFailure(createRenderTarget(), "initializing D3D11 render target");
 
     mpv_d3d11_init_params d3dInit = { d3d->device.Get() };
     mpv_render_param params[] {
@@ -1522,6 +1525,10 @@ void MpvD3dWidget::setLogoBackground(const QColor &color)
 void MpvD3dWidget::setDrawLogo(bool yes)
 {
     drawLogo = yes;
+    if (yes) {
+        waitForRenderUpdate = false;
+        renderUpdateReceived = false;
+    }
     logoOverlay->setVisible(yes);
     if (!yes)
         update();
@@ -1534,8 +1541,7 @@ QPaintEngine *MpvD3dWidget::paintEngine() const
 
 void MpvD3dWidget::paintEvent(QPaintEvent *)
 {
-    if (!drawLogo)
-        renderFrame();
+    renderFrame();
 }
 
 void MpvD3dWidget::resizeEvent(QResizeEvent *event)
@@ -1551,6 +1557,7 @@ void MpvD3dWidget::resizeSwapChain()
     if (!d3d->swapChain || width() <= 0 || height() <= 0)
         return;
 
+    d3d->renderTarget.Reset();
     HRESULT result = d3d->swapChain->ResizeBuffers(
         0, physicalDimension(width(), devicePixelRatioF()),
         physicalDimension(height(), devicePixelRatioF()),
@@ -1561,13 +1568,47 @@ void MpvD3dWidget::resizeSwapChain()
         Logger::log(logModule, message);
         return;
     }
+    result = createRenderTarget();
+    if (FAILED(result)) {
+        Logger::log(logModule, QString("Could not recreate D3D11 render target (HRESULT 0x%1)")
+                                  .arg(static_cast<quint32>(result), 8, 16, QLatin1Char('0')));
+        return;
+    }
     update();
+}
+
+long MpvD3dWidget::createRenderTarget()
+{
+    d3d->renderTarget.Reset();
+    ComPtr<ID3D11Texture2D> backBuffer;
+    HRESULT result = d3d->swapChain->GetBuffer(0, IID_PPV_ARGS(&backBuffer));
+    if (FAILED(result))
+        return result;
+
+    result = d3d->device->CreateRenderTargetView(backBuffer.Get(), nullptr,
+                                                  &d3d->renderTarget);
+    return result;
 }
 
 void MpvD3dWidget::renderFrame()
 {
-    if (!render || !d3d->swapChain || drawLogo)
+    if (!render || !d3d->swapChain)
         return;
+
+    if (!d3d->renderTarget) {
+        HRESULT result = createRenderTarget();
+        if (FAILED(result)) {
+            if (!renderErrorLogged) {
+                Logger::log(logModule, QString("Could not initialize D3D11 render target (HRESULT 0x%1)")
+                                          .arg(static_cast<quint32>(result), 8, 16, QLatin1Char('0')));
+                renderErrorLogged = true;
+            }
+            return;
+        }
+    }
+
+    constexpr float black[] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    d3d->context->ClearRenderTargetView(d3d->renderTarget.Get(), black);
 
     ComPtr<ID3D11Texture2D> backBuffer;
     HRESULT result = d3d->swapChain->GetBuffer(0, IID_PPV_ARGS(&backBuffer));
@@ -1597,6 +1638,10 @@ void MpvD3dWidget::renderFrame()
         return;
     }
     mpv_render_context_report_swap(render);
+    if (waitForRenderUpdate && renderUpdateReceived) {
+        waitForRenderUpdate = false;
+        setDrawLogo(false);
+    }
 }
 
 void MpvD3dWidget::mouseMoveEvent(QMouseEvent *event)
@@ -1637,6 +1682,8 @@ void MpvD3dWidget::render_update(void *ctx)
 
 void MpvD3dWidget::maybeUpdate()
 {
+    if (waitForRenderUpdate)
+        renderUpdateReceived = true;
     if (window()->isMinimized())
         renderFrame();
     else
@@ -1645,7 +1692,8 @@ void MpvD3dWidget::maybeUpdate()
 
 void MpvD3dWidget::self_playbackStarted()
 {
-    setDrawLogo(false);
+    waitForRenderUpdate = true;
+    renderUpdateReceived = false;
 }
 #endif
 
