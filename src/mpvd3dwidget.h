@@ -8,7 +8,6 @@
 
 class QPaintEngine;
 class LogoDrawer;
-class MpvD3dLogoOverlay;
 
 class MpvD3dWidget : public QWidget, public MpvWidgetInterface
 {
@@ -48,8 +47,7 @@ private:
     std::unique_ptr<D3dState> d3d;
     mpv_render_context *render = nullptr;
     LogoDrawer *logo = nullptr;
-    MpvD3dLogoOverlay *logoOverlay = nullptr;
-    bool drawLogo = true;
+    QWidget *logoOverlay = nullptr;
     bool waitForRenderUpdate = false;
     bool renderUpdateReceived = false;
     bool renderErrorLogged = false;

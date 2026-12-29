@@ -11,15 +11,13 @@
 #include <wrl/client.h>
 #include <mpv/render_d3d11.h>
 
-#include <QApplication>
+#include <QtMath>
 #include <QMetaObject>
 #include <QMouseEvent>
 #include <QPaintEngine>
 #include <QPaintEvent>
 #include <QResizeEvent>
-#include <QWindow>
 #include <algorithm>
-#include <cmath>
 #include <stdexcept>
 
 #include "logger.h"
@@ -32,6 +30,7 @@ struct MpvD3dWidget::D3dState {
     ComPtr<ID3D11Device> device;
     ComPtr<ID3D11DeviceContext> context;
     ComPtr<IDXGISwapChain> swapChain;
+    ComPtr<ID3D11Texture2D> backBuffer;
     ComPtr<ID3D11RenderTargetView> renderTarget;
 };
 
@@ -96,10 +95,8 @@ MpvD3dWidget::MpvD3dWidget(MpvObject *object, QWidget *parent)
 
 MpvD3dWidget::~MpvD3dWidget()
 {
-    if (render) {
+    if (render)
         ctrl->destroyRenderContext(render);
-        render = nullptr;
-    }
 }
 
 QWidget *MpvD3dWidget::self()
@@ -153,20 +150,19 @@ void MpvD3dWidget::setLogoUrl(const QString &filename)
 {
     logo->setLogoUrl(filename);
     logo->resizeLogo(width(), height(), devicePixelRatioF());
-    if (drawLogo)
+    if (logoOverlay->isVisible())
         logoOverlay->update();
 }
 
 void MpvD3dWidget::setLogoBackground(const QColor &color)
 {
     logo->setLogoBackground(color);
-    if (drawLogo)
+    if (logoOverlay->isVisible())
         logoOverlay->update();
 }
 
 void MpvD3dWidget::setDrawLogo(bool yes)
 {
-    drawLogo = yes;
     if (yes) {
         waitForRenderUpdate = false;
         renderUpdateReceived = false;
@@ -200,6 +196,7 @@ void MpvD3dWidget::resizeSwapChain()
         return;
 
     d3d->renderTarget.Reset();
+    d3d->backBuffer.Reset();
     HRESULT result = d3d->swapChain->ResizeBuffers(
         0, physicalDimension(width(), devicePixelRatioF()),
         physicalDimension(height(), devicePixelRatioF()),
@@ -222,12 +219,12 @@ void MpvD3dWidget::resizeSwapChain()
 long MpvD3dWidget::createRenderTarget()
 {
     d3d->renderTarget.Reset();
-    ComPtr<ID3D11Texture2D> backBuffer;
-    HRESULT result = d3d->swapChain->GetBuffer(0, IID_PPV_ARGS(&backBuffer));
+    d3d->backBuffer.Reset();
+    HRESULT result = d3d->swapChain->GetBuffer(0, IID_PPV_ARGS(&d3d->backBuffer));
     if (FAILED(result))
         return result;
 
-    result = d3d->device->CreateRenderTargetView(backBuffer.Get(), nullptr,
+    result = d3d->device->CreateRenderTargetView(d3d->backBuffer.Get(), nullptr,
                                                   &d3d->renderTarget);
     return result;
 }
@@ -237,7 +234,7 @@ void MpvD3dWidget::renderFrame()
     if (!render || !d3d->swapChain)
         return;
 
-    if (!d3d->renderTarget) {
+    if (!d3d->backBuffer || !d3d->renderTarget) {
         HRESULT result = createRenderTarget();
         if (FAILED(result)) {
             if (!renderErrorLogged) {
@@ -252,25 +249,14 @@ void MpvD3dWidget::renderFrame()
     constexpr float black[] = { 0.0f, 0.0f, 0.0f, 1.0f };
     d3d->context->ClearRenderTargetView(d3d->renderTarget.Get(), black);
 
-    ComPtr<ID3D11Texture2D> backBuffer;
-    HRESULT result = d3d->swapChain->GetBuffer(0, IID_PPV_ARGS(&backBuffer));
-    if (FAILED(result)) {
-        if (!renderErrorLogged) {
-            Logger::log(logModule, QString("IDXGISwapChain::GetBuffer failed with HRESULT 0x%1")
-                                      .arg(static_cast<quint32>(result), 8, 16, QLatin1Char('0')));
-            renderErrorLogged = true;
-        }
-        return;
-    }
-
-    mpv_d3d11_fbo fbo = { backBuffer.Get() };
+    mpv_d3d11_fbo fbo = { d3d->backBuffer.Get() };
     mpv_render_param params[] {
         { MPV_RENDER_PARAM_D3D11_FBO, &fbo },
         { MPV_RENDER_PARAM_INVALID, nullptr }
     };
     mpv_render_context_render(render, params);
     d3d->context->ClearState();
-    result = d3d->swapChain->Present(1, 0);
+    HRESULT result = d3d->swapChain->Present(1, 0);
     if (FAILED(result)) {
         if (!renderErrorLogged) {
             Logger::log(logModule, QString("IDXGISwapChain::Present failed with HRESULT 0x%1")
