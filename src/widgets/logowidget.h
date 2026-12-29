@@ -2,7 +2,7 @@
 #define LOGOWIDGET_H
 
 #include <QObject>
-#include <QOpenGLWidget>
+#include <QWidget>
 
 class LogoDrawer : public QObject {
     Q_OBJECT
@@ -11,8 +11,8 @@ public:
     ~LogoDrawer();
     void setLogoUrl(const QString &filename);
     void setLogoBackground(const QColor &color);
-    void resizeGL(int w, int h, qreal pixelRatio);
-    void paintGL(QOpenGLWidget *widget);
+    void resizeLogo(int w, int h, qreal pixelRatio);
+    void paint(QWidget *widget);
 
 signals:
     void logoSize(QSize size);
@@ -27,23 +27,19 @@ private:
     QColor logoBackground;
 };
 
-class LogoWidget : public QOpenGLWidget {
+class LogoWidget : public QWidget {
     Q_OBJECT
 public:
     explicit LogoWidget(QWidget *parent = nullptr);
-    ~LogoWidget();
     void setLogo(const QString &filename);
     void setLogoBackground(const QColor &color);
 
 protected:
-    void initializeGL() override;
-    void paintGL() override;
-    void resizeGL(int w, int h) override;
+    void paintEvent(QPaintEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
 
 private:
     LogoDrawer *logoDrawer = nullptr;
-    QString logoUrl;
-    QColor logoBackground;
 };
 
 #endif // LOGOWIDGET_H

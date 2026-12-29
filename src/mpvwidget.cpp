@@ -1163,7 +1163,7 @@ void MpvGlWidget::setLogoUrl(const QString &filename)
                 mpvObject, &MpvObject::logoSizeChanged);
     }
     logo->setLogoUrl(filename);
-    logo->resizeGL(width(), height(), devicePixelRatioF());
+    logo->resizeLogo(width(), height(), devicePixelRatioF());
     if (drawLogo)
         update();
     doneCurrent();
@@ -1269,7 +1269,7 @@ void MpvGlWidget::paintGL()
         Logger::log(logModule, "paintGL");
     if (drawLogo || !render) {
         if (logo && drawLogo)
-            logo->paintGL(this);
+            logo->paint(this);
         return;
     }
 
@@ -1291,7 +1291,7 @@ void MpvGlWidget::resizeGL(int w, int h)
     qreal r = devicePixelRatioF();
     glWidth = qCeil(w * r);
     glHeight = qCeil(h * r);
-    logo->resizeGL(width(),height(), devicePixelRatioF());
+    logo->resizeLogo(width(),height(), devicePixelRatioF());
 }
 
 void MpvGlWidget::mouseMoveEvent(QMouseEvent *event)

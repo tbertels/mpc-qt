@@ -27,7 +27,7 @@ void LogoDrawer::setLogoBackground(const QColor &color)
     logoBackground = color.isValid() ? color : QColor(0,0,0);
 }
 
-void LogoDrawer::resizeGL(int w, int h, qreal pixelRatio)
+void LogoDrawer::resizeLogo(int w, int h, qreal pixelRatio)
 {
     qreal lw = logo.width() / pixelRatio;
     qreal lh = logo.height() / pixelRatio;
@@ -53,7 +53,7 @@ void LogoDrawer::resizeGL(int w, int h, qreal pixelRatio)
     logoLocation = QRectF(lx, ly, lw, lh);
 }
 
-void LogoDrawer::paintGL(QOpenGLWidget *widget)
+void LogoDrawer::paint(QWidget *widget)
 {
     QPainter painter(widget);
     QRect bgRect = {0, 0, widget->width(), widget->height()};
@@ -74,52 +74,28 @@ void LogoDrawer::regenerateTexture()
 
 
 LogoWidget::LogoWidget(QWidget *parent)
-    : QOpenGLWidget(parent)
+    : QWidget(parent), logoDrawer(new LogoDrawer(this))
 {
-}
-
-LogoWidget::~LogoWidget()
-{
-    if (logoDrawer) {
-        makeCurrent();
-        delete logoDrawer;
-        logoDrawer = nullptr;
-    }
 }
 
 void LogoWidget::setLogo(const QString &filename) {
-    logoUrl = filename;
-    if (logoDrawer) {
-        makeCurrent();
-        logoDrawer->setLogoUrl(filename);
-        logoDrawer->resizeGL(width(), height(), devicePixelRatioF());
-        doneCurrent();
-        update();
-    }
+    logoDrawer->setLogoUrl(filename);
+    logoDrawer->resizeLogo(width(), height(), devicePixelRatioF());
+    update();
 }
 
 void LogoWidget::setLogoBackground(const QColor &color)
 {
-    logoBackground = color;
-    if (logoDrawer)
-        logoDrawer->setLogoBackground(color);
+    logoDrawer->setLogoBackground(color);
 }
 
-void LogoWidget::initializeGL()
+void LogoWidget::paintEvent(QPaintEvent *)
 {
-    if (!logoDrawer) {
-        logoDrawer = new LogoDrawer(this);
-        logoDrawer->setLogoUrl(logoUrl);
-        logoDrawer->setLogoBackground(logoBackground);
-    }
+    logoDrawer->paint(this);
 }
 
-void LogoWidget::paintGL()
+void LogoWidget::resizeEvent(QResizeEvent *event)
 {
-    logoDrawer->paintGL(this);
-}
-
-void LogoWidget::resizeGL(int w, int h)
-{
-    logoDrawer->resizeGL(w, h, devicePixelRatioF());
+    QWidget::resizeEvent(event);
+    logoDrawer->resizeLogo(width(), height(), devicePixelRatioF());
 }
