@@ -1010,6 +1010,84 @@ void MpvWidgetInterface::setDrawLogo(bool yes)
     Q_UNUSED(yes)
 }
 
+void MpvWidgetInterface::mouseMoveEvent(QWidget *widget, QMouseEvent *event)
+{
+    QPointF pos = event->position();
+    emit mpvObject->mouseMoved(pos.x() * widget->devicePixelRatioF(),
+                               pos.y() * widget->devicePixelRatioF());
+    event->accept();
+
+    int edge = 0;
+    bool fillsScreen = widget->window()->isFullScreen()
+            || widget->window()->isMaximized()
+            || widget->window()->geometry() == widget->window()->screen()->geometry();
+    if (!fillsScreen) {
+        if (pos.x() < 10) edge |= Qt::LeftEdge;
+        if (pos.x() > widget->width() - 10) edge |= Qt::RightEdge;
+        if (pos.y() < 10) edge |= Qt::TopEdge;
+        if (pos.y() > widget->height() - 10) edge |= Qt::BottomEdge;
+
+        if (edge == 0) {
+            widget->setCursor(Qt::ArrowCursor);
+            if (!windowDragging
+                && QWidget::mouseGrabber() != widget
+                && event->buttons().testAnyFlag(Qt::LeftButton)
+                && (event->position() - mousePressPosition).manhattanLength()
+                    > QApplication::startDragDistance()) {
+                widget->window()->windowHandle()->startSystemMove();
+                windowDragging = true;
+            }
+        } else if ((edge & Qt::LeftEdge && edge & Qt::BottomEdge)
+                   || (edge & Qt::RightEdge && edge & Qt::TopEdge)) {
+            widget->setCursor(Qt::SizeBDiagCursor);
+        } else if ((edge & Qt::LeftEdge && edge & Qt::TopEdge)
+                   || (edge & Qt::RightEdge && edge & Qt::BottomEdge)) {
+            widget->setCursor(Qt::SizeFDiagCursor);
+        } else if (edge & Qt::LeftEdge || edge & Qt::RightEdge) {
+            widget->setCursor(Qt::SizeHorCursor);
+        } else if (edge & Qt::TopEdge || edge & Qt::BottomEdge) {
+            widget->setCursor(Qt::SizeVerCursor);
+        }
+    }
+    resizeEdge = edge;
+}
+
+void MpvWidgetInterface::mousePressEvent(QWidget *widget, QMouseEvent *event)
+{
+    mousePressPosition = event->position();
+    windowDragging = false;
+    QPointF pos = event->position();
+    int button = int(log2(double(event->button()) + 0.5));
+    emit mpvObject->mousePress(pos.x() * widget->devicePixelRatioF(),
+                               pos.y() * widget->devicePixelRatioF(), button);
+}
+
+void MpvWidgetInterface::startSystemResize(QWidget *widget)
+{
+    if (resizeEdge != 0)
+        widget->window()->windowHandle()->startSystemResize(static_cast<Qt::Edges>(resizeEdge));
+}
+
+bool MpvWidgetInterface::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (windowDragging) {
+        windowDragging = false;
+        event->accept();
+        return true;
+    }
+    return false;
+}
+
+void MpvWidgetInterface::keyPressEvent(QKeyEvent *event)
+{
+    emit mpvObject->keyPress(event->key());
+}
+
+void MpvWidgetInterface::keyReleaseEvent(QKeyEvent *event)
+{
+    emit mpvObject->keyRelease(event->key());
+}
+
 //----------------------------------------------------------------------------
 
 static void* GLAPIENTRY glMPGetNativeDisplay(const char* name)
@@ -1218,77 +1296,30 @@ void MpvGlWidget::resizeGL(int w, int h)
 
 void MpvGlWidget::mouseMoveEvent(QMouseEvent *event)
 {
-    QPointF pos = event->position();
-    emit mpvObject->mouseMoved(pos.x()*devicePixelRatioF(),
-                               pos.y()*devicePixelRatioF());
-    event->accept();
-    int e = 0;
-    bool fillsScreen = window()->isFullScreen() || window()->isMaximized()
-            || window()->geometry() == window()->screen()->geometry();
-    if (!fillsScreen) {
-        if (pos.x() < 10) { e |= Qt::LeftEdge; }
-        if (pos.x() > width() - 10) { e |= Qt::RightEdge; }
-        if (pos.y() < 10) { e |= Qt::TopEdge; }
-        if (pos.y() > height() - 10) { e |= Qt::BottomEdge; }
-
-        if (e == 0) {
-            setCursor(Qt::ArrowCursor);
-            if (!windowDragging
-                && QWidget::mouseGrabber() != this
-                && event->buttons().testAnyFlag(Qt::LeftButton)
-                && (event->position() - mousePressPosition).manhattanLength()
-                    > QApplication::startDragDistance()) {
-                QWindow *parentWindow = this->window()->windowHandle();
-                parentWindow->startSystemMove();
-                windowDragging = true;
-            }
-        }
-        else {
-            if ((e & Qt::LeftEdge && e & Qt::BottomEdge) || (e & Qt::RightEdge && e & Qt::TopEdge))
-                setCursor(Qt::SizeBDiagCursor);
-            else if ((e & Qt::LeftEdge && e & Qt::TopEdge) || (e & Qt::RightEdge && e & Qt::BottomEdge))
-                setCursor(Qt::SizeFDiagCursor);
-            else if (e & Qt::LeftEdge || e & Qt::RightEdge)
-                setCursor(Qt::SizeHorCursor);
-            else if (e & Qt::TopEdge || e & Qt::BottomEdge)
-                setCursor(Qt::SizeVerCursor);
-        }
-    }
-    this->resizeEdge = e;
+    MpvWidgetInterface::mouseMoveEvent(this, event);
 }
 
 void MpvGlWidget::mousePressEvent(QMouseEvent *event)
 {
-    mousePressPosition = event->position();
-    windowDragging = false;
-    QPointF pos = event->position();
-    int btn = int(log2(double(event->button()) + 0.5));
-    emit mpvObject->mousePress(pos.x()*devicePixelRatioF(),
-                               pos.y()*devicePixelRatioF(),
-                               btn);
+    MpvWidgetInterface::mousePressEvent(this, event);
     QOpenGLWidget::mousePressEvent(event);
-    if (this->resizeEdge != 0)
-        window()->windowHandle()->startSystemResize((Qt::Edge) this->resizeEdge);
+    MpvWidgetInterface::startSystemResize(this);
 }
 
 void MpvGlWidget::mouseReleaseEvent(QMouseEvent *event)
 {
-    if (windowDragging) {
-        windowDragging = false;
-        event->accept();
-        return;
-    }
-    QOpenGLWidget::mouseReleaseEvent(event);
+    if (!MpvWidgetInterface::mouseReleaseEvent(event))
+        QOpenGLWidget::mouseReleaseEvent(event);
 }
 
 void MpvGlWidget::keyPressEvent(QKeyEvent *event)
 {
-    emit mpvObject->keyPress(event->key());
+    MpvWidgetInterface::keyPressEvent(event);
 }
 
 void MpvGlWidget::keyReleaseEvent(QKeyEvent *event)
 {
-    emit mpvObject->keyRelease(event->key());
+    MpvWidgetInterface::keyReleaseEvent(event);
 }
 
 void MpvGlWidget::render_update(void *ctx)

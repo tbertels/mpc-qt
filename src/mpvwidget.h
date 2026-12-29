@@ -248,8 +248,18 @@ public:
     virtual void setDrawLogo(bool yes);
 
 protected:
+    void mouseMoveEvent(QWidget *widget, QMouseEvent *event);
+    void mousePressEvent(QWidget *widget, QMouseEvent *event);
+    void startSystemResize(QWidget *widget);
+    bool mouseReleaseEvent(QMouseEvent *event);
+    void keyPressEvent(QKeyEvent *event);
+    void keyReleaseEvent(QKeyEvent *event);
+
     MpvObject *mpvObject = nullptr;
     MpvController *ctrl = nullptr;
+    bool windowDragging = false;
+    int resizeEdge = 0;
+    QPointF mousePressPosition;
 };
 Q_DECLARE_INTERFACE(MpvWidgetInterface, "cmdrkotori.mpc-qt.MpvWidgetInterface/1.0");
 
@@ -304,9 +314,6 @@ private:
     bool drawLogo = false;
     int glWidth = 0;
     int glHeight = 0;
-    bool windowDragging = false;
-    int resizeEdge = 0;
-    QPointF mousePressPosition;
 };
 
 
