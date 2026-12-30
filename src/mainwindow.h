@@ -203,6 +203,7 @@ signals:
     void videoFilter(QString filter, QString options, bool add);
 
 public slots:
+    void setMpvWidgetType(Helpers::MpvWidgetType widgetType);
     void httpQuickOpenFile();
     void httpOpenFileUrl();
     void httpSaveImage();

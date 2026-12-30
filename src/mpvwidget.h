@@ -8,6 +8,7 @@
 #include <QSet>
 #include <QMap>
 #include <functional>
+#include <memory>
 #include <mpv/client.h>
 #include <mpv/render.h>
 #include <mpv/render_gl.h>
@@ -24,9 +25,11 @@ class QMainWindow;
 class QOpenGLFunctions;
 class QThread;
 class QTimer;
+class QPaintEngine;
 class MpvWidgetInterface;
 class MpvController;
 class LogoDrawer;
+class MpvD3dLogoOverlay;
 
 class MpvObject : public QObject
 {
@@ -316,6 +319,49 @@ private:
     int glHeight = 0;
 };
 
+#ifdef Q_OS_WIN
+class MpvD3dWidget : public QWidget, public MpvWidgetInterface
+{
+    Q_OBJECT
+    Q_INTERFACES(MpvWidgetInterface)
+
+public:
+    explicit MpvD3dWidget(MpvObject *object, QWidget *parent = nullptr);
+    ~MpvD3dWidget();
+
+    QWidget *self() override;
+    void initMpv() override;
+    void setLogoUrl(const QString &filename) override;
+    void setLogoBackground(const QColor &color) override;
+    void setDrawLogo(bool yes) override;
+
+protected:
+    QPaintEngine *paintEngine() const override;
+    void paintEvent(QPaintEvent *event) override;
+    void resizeEvent(QResizeEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void keyReleaseEvent(QKeyEvent *event) override;
+
+private:
+    struct D3dState;
+    static void render_update(void *ctx);
+    void maybeUpdate();
+    void renderFrame();
+    void resizeSwapChain();
+    void self_playbackStarted();
+
+    static constexpr char logModule[] = "d3dwidget";
+    std::unique_ptr<D3dState> d3d;
+    mpv_render_context *render = nullptr;
+    LogoDrawer *logo = nullptr;
+    MpvD3dLogoOverlay *logoOverlay = nullptr;
+    bool drawLogo = false;
+    bool renderErrorLogged = false;
+};
+#endif
 
 // FIXME: implement MpvVulkanWidget
 using MpvVulkanWidget = MpvGlWidget;

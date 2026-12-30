@@ -30,7 +30,7 @@ namespace Helpers {
     enum ScreenshotRender { VideoRender, SubsRender, WindowRender };
     enum TitlePrefix { PrefixFullPath, PrefixFileName, PrefixFileTitle, NoPrefix };
     enum MpvWidgetType { NullWidget, EmbedWidget, GlWidget, VulkanWidget,
-                         CustomWidget };
+                         CustomWidget, D3d11Widget };
     enum ControlHiding { NeverShown, ShowWhenMoving, ShowWhenHovering,
                          AlwaysShow };
     enum AfterPlayback { DoNothingAfter, RepeatAfter, PlayNextAfter,
@@ -78,6 +78,7 @@ namespace Helpers {
     QScreen *findScreenByName(QString s);
     QString screenToVisualName(const QScreen *s);
 }
+Q_DECLARE_METATYPE(Helpers::MpvWidgetType)
 
 class IconThemer : public QObject {
     Q_OBJECT

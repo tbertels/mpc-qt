@@ -356,28 +356,28 @@ Vill du använda den till &quot;%3&quot; istället?</translation>
     <message>
         <source>OpenGL renderer: %1
 OpenGL version: %2</source>
-        <translation>OpenGL-renderare: %1
+        <translation type="vanished">OpenGL-renderare: %1
 OpenGL-version: %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation>MPC-QT kan inte spela upp video eftersom OpenGL inte är tillgängligt.</translation>
+        <translation type="vanished">MPC-QT kan inte spela upp video eftersom OpenGL inte är tillgängligt.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
-        <translation>Windows på ARM-enheter behöver Microsofts fria OpenCL, OpenGL och Vulkan Kompatibility Pack för OpenGL. Installera den från Microsoft Store och starta sedan MPC-QT igen.</translation>
+        <translation type="vanished">Windows på ARM-enheter behöver Microsofts fria OpenCL, OpenGL och Vulkan Kompatibility Pack för OpenGL. Installera den från Microsoft Store och starta sedan MPC-QT igen.</translation>
     </message>
     <message>
         <source>Open Microsoft Store</source>
-        <translation>Öppna Microsoft Store</translation>
+        <translation type="vanished">Öppna Microsoft Store</translation>
     </message>
     <message>
         <source>Your graphics driver doesn&apos;t provide a usable version of OpenGL. Installing or updating the graphics driver usually fixes this.</source>
-        <translation>Din grafikdrivrutin tillhandahåller inte en användbar version av OpenGL. Installera eller uppdatera grafikdrivrutinen rättar vanligtvis detta.</translation>
+        <translation type="vanished">Din grafikdrivrutin tillhandahåller inte en användbar version av OpenGL. Installera eller uppdatera grafikdrivrutinen rättar vanligtvis detta.</translation>
     </message>
     <message>
         <source>none</source>
-        <translation>none</translation>
+        <translation type="vanished">none</translation>
     </message>
     <message>
         <source>Do not load file history, playlists, or favorites.</source>

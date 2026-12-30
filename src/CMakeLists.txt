@@ -104,7 +104,7 @@ if(WIN32)
         platform/devicemanager_win.cpp platform/devicemanager_win.h
         platform/screensaver_win.cpp platform/screensaver_win.h
     )
-    target_link_libraries(mpc-qt PRIVATE powrprof)
+    target_link_libraries(mpc-qt PRIVATE d3d11 dxgi powrprof)
 
     # Convert version string to comma-separated format for RC file
     string(REPLACE "." "," VERSTR_WIN_COMMA "${VERSTR_WIN}")

@@ -1,6 +1,20 @@
 // Portions of code in this module came from the examples directory in mpv's
 // git repo.  Reworked by me.
 
+#if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#include <d3d11.h>
+#include <dxgi.h>
+#include <wrl/client.h>
+#include <mpv/render_d3d11.h>
+#endif
+
 #include <QLayout>
 #include <QMainWindow>
 #include <QApplication>
@@ -16,6 +30,10 @@
 #include <QDir>
 #include <QScreen>
 #include <QWindow>
+#include <QPaintEngine>
+#include <QPaintEvent>
+#include <QResizeEvent>
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include "logger.h"
@@ -31,6 +49,55 @@
 #endif
 #ifndef GLAPIENTRY
 #define GLAPIENTRY
+#endif
+
+#ifdef Q_OS_WIN
+using Microsoft::WRL::ComPtr;
+
+struct MpvD3dWidget::D3dState {
+    ComPtr<ID3D11Device> device;
+    ComPtr<ID3D11DeviceContext> context;
+    ComPtr<IDXGISwapChain> swapChain;
+};
+
+class MpvD3dLogoOverlay : public QWidget
+{
+public:
+    MpvD3dLogoOverlay(LogoDrawer *logo, QWidget *parent)
+        : QWidget(parent), logo(logo)
+    {
+        setAttribute(Qt::WA_NativeWindow);
+        setAttribute(Qt::WA_TranslucentBackground);
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAutoFillBackground(false);
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        logo->paint(this);
+    }
+
+private:
+    LogoDrawer *logo;
+};
+
+static void throwOnD3dFailure(HRESULT result, const char *operation)
+{
+    if (SUCCEEDED(result))
+        return;
+
+    QString message = QString("%1 failed with HRESULT 0x%2")
+                          .arg(QString::fromLatin1(operation))
+                          .arg(static_cast<quint32>(result), 8, 16, QLatin1Char('0'));
+    Logger::log("d3dwidget", message);
+    throw std::runtime_error(message.toStdString());
+}
+
+static int physicalDimension(int logicalSize, qreal devicePixelRatio)
+{
+    return std::max(1, qCeil(logicalSize * devicePixelRatio));
+}
 #endif
 
 #define HANDLE_PROP(p, method, converter, dflt) \
@@ -268,6 +335,15 @@ void MpvObject::setWidgetType(Helpers::MpvWidgetType widgetType, MpvWidgetInterf
         break;
     case Helpers::VulkanWidget:
         widget = new MpvVulkanWidget(this);
+        break;
+    case Helpers::D3d11Widget:
+#ifdef Q_OS_WIN
+        widget = new MpvD3dWidget(this);
+#else
+        Logger::log(logModule, "D3D11 video widget is only available on Windows");
+        this->widgetType = Helpers::NullWidget;
+        return;
+#endif
         break;
     case Helpers::CustomWidget:
         widget = customWidget;
@@ -1353,6 +1429,225 @@ void MpvGlWidget::self_playbackStarted()
 {
     drawLogo = false;
 }
+
+#ifdef Q_OS_WIN
+MpvD3dWidget::MpvD3dWidget(MpvObject *object, QWidget *parent)
+    : QWidget(parent), MpvWidgetInterface(object), d3d(std::make_unique<D3dState>())
+{
+    setAttribute(Qt::WA_NativeWindow);
+    setAttribute(Qt::WA_PaintOnScreen);
+    setAttribute(Qt::WA_NoSystemBackground);
+    setAutoFillBackground(false);
+    setContextMenuPolicy(Qt::CustomContextMenu);
+
+    logo = new LogoDrawer(this);
+    connect(logo, &LogoDrawer::logoSize,
+            mpvObject, &MpvObject::logoSizeChanged);
+    logoOverlay = new MpvD3dLogoOverlay(logo, this);
+    logoOverlay->hide();
+
+    connect(mpvObject, &MpvObject::playbackStarted,
+            this, &MpvD3dWidget::self_playbackStarted);
+}
+
+MpvD3dWidget::~MpvD3dWidget()
+{
+    if (render) {
+        ctrl->destroyRenderContext(render);
+        render = nullptr;
+    }
+}
+
+QWidget *MpvD3dWidget::self()
+{
+    return this;
+}
+
+void MpvD3dWidget::initMpv()
+{
+    D3D_FEATURE_LEVEL featureLevel;
+    HRESULT result = D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr,
+                                       D3D11_CREATE_DEVICE_BGRA_SUPPORT, nullptr, 0,
+                                       D3D11_SDK_VERSION, &d3d->device,
+                                       &featureLevel, &d3d->context);
+    throwOnD3dFailure(result, "D3D11CreateDevice");
+
+    ComPtr<IDXGIDevice> dxgiDevice;
+    throwOnD3dFailure(d3d->device.As(&dxgiDevice), "QueryInterface(IDXGIDevice)");
+    ComPtr<IDXGIAdapter> adapter;
+    throwOnD3dFailure(dxgiDevice->GetAdapter(&adapter), "IDXGIDevice::GetAdapter");
+    ComPtr<IDXGIFactory> factory;
+    throwOnD3dFailure(adapter->GetParent(IID_PPV_ARGS(&factory)),
+                      "IDXGIAdapter::GetParent");
+
+    DXGI_SWAP_CHAIN_DESC swapChainDesc = {};
+    swapChainDesc.BufferDesc.Width = physicalDimension(width(), devicePixelRatioF());
+    swapChainDesc.BufferDesc.Height = physicalDimension(height(), devicePixelRatioF());
+    swapChainDesc.BufferDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+    swapChainDesc.SampleDesc.Count = 1;
+    swapChainDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+    swapChainDesc.BufferCount = 2;
+    swapChainDesc.OutputWindow = reinterpret_cast<HWND>(winId());
+    swapChainDesc.Windowed = TRUE;
+    swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+    throwOnD3dFailure(factory->CreateSwapChain(d3d->device.Get(), &swapChainDesc,
+                                               &d3d->swapChain),
+                      "IDXGIFactory::CreateSwapChain");
+
+    mpv_d3d11_init_params d3dInit = { d3d->device.Get() };
+    mpv_render_param params[] {
+        { MPV_RENDER_PARAM_API_TYPE, const_cast<char *>(MPV_RENDER_API_TYPE_D3D11) },
+        { MPV_RENDER_PARAM_D3D11_INIT_PARAMS, &d3dInit },
+        { MPV_RENDER_PARAM_INVALID, nullptr }
+    };
+    render = ctrl->createRenderContext(params);
+    mpv_render_context_set_update_callback(render, MpvD3dWidget::render_update, this);
+}
+
+void MpvD3dWidget::setLogoUrl(const QString &filename)
+{
+    logo->setLogoUrl(filename);
+    logo->resizeLogo(width(), height(), devicePixelRatioF());
+    if (drawLogo)
+        logoOverlay->update();
+}
+
+void MpvD3dWidget::setLogoBackground(const QColor &color)
+{
+    logo->setLogoBackground(color);
+    if (drawLogo)
+        logoOverlay->update();
+}
+
+void MpvD3dWidget::setDrawLogo(bool yes)
+{
+    drawLogo = yes;
+    logoOverlay->setVisible(yes);
+    if (!yes)
+        update();
+}
+
+QPaintEngine *MpvD3dWidget::paintEngine() const
+{
+    return nullptr;
+}
+
+void MpvD3dWidget::paintEvent(QPaintEvent *)
+{
+    if (!drawLogo)
+        renderFrame();
+}
+
+void MpvD3dWidget::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+    logoOverlay->setGeometry(rect());
+    logo->resizeLogo(width(), height(), devicePixelRatioF());
+    resizeSwapChain();
+}
+
+void MpvD3dWidget::resizeSwapChain()
+{
+    if (!d3d->swapChain || width() <= 0 || height() <= 0)
+        return;
+
+    HRESULT result = d3d->swapChain->ResizeBuffers(
+        0, physicalDimension(width(), devicePixelRatioF()),
+        physicalDimension(height(), devicePixelRatioF()),
+        DXGI_FORMAT_UNKNOWN, 0);
+    if (FAILED(result)) {
+        QString message = QString("IDXGISwapChain::ResizeBuffers failed with HRESULT 0x%1")
+                              .arg(static_cast<quint32>(result), 8, 16, QLatin1Char('0'));
+        Logger::log(logModule, message);
+        return;
+    }
+    update();
+}
+
+void MpvD3dWidget::renderFrame()
+{
+    if (!render || !d3d->swapChain || drawLogo)
+        return;
+
+    ComPtr<ID3D11Texture2D> backBuffer;
+    HRESULT result = d3d->swapChain->GetBuffer(0, IID_PPV_ARGS(&backBuffer));
+    if (FAILED(result)) {
+        if (!renderErrorLogged) {
+            Logger::log(logModule, QString("IDXGISwapChain::GetBuffer failed with HRESULT 0x%1")
+                                      .arg(static_cast<quint32>(result), 8, 16, QLatin1Char('0')));
+            renderErrorLogged = true;
+        }
+        return;
+    }
+
+    mpv_d3d11_fbo fbo = { backBuffer.Get() };
+    mpv_render_param params[] {
+        { MPV_RENDER_PARAM_D3D11_FBO, &fbo },
+        { MPV_RENDER_PARAM_INVALID, nullptr }
+    };
+    mpv_render_context_render(render, params);
+    d3d->context->ClearState();
+    result = d3d->swapChain->Present(1, 0);
+    if (FAILED(result)) {
+        if (!renderErrorLogged) {
+            Logger::log(logModule, QString("IDXGISwapChain::Present failed with HRESULT 0x%1")
+                                      .arg(static_cast<quint32>(result), 8, 16, QLatin1Char('0')));
+            renderErrorLogged = true;
+        }
+        return;
+    }
+    mpv_render_context_report_swap(render);
+}
+
+void MpvD3dWidget::mouseMoveEvent(QMouseEvent *event)
+{
+    MpvWidgetInterface::mouseMoveEvent(this, event);
+}
+
+void MpvD3dWidget::mousePressEvent(QMouseEvent *event)
+{
+    MpvWidgetInterface::mousePressEvent(this, event);
+    QWidget::mousePressEvent(event);
+    MpvWidgetInterface::startSystemResize(this);
+}
+
+void MpvD3dWidget::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (!MpvWidgetInterface::mouseReleaseEvent(event))
+        QWidget::mouseReleaseEvent(event);
+}
+
+void MpvD3dWidget::keyPressEvent(QKeyEvent *event)
+{
+    MpvWidgetInterface::keyPressEvent(event);
+}
+
+void MpvD3dWidget::keyReleaseEvent(QKeyEvent *event)
+{
+    MpvWidgetInterface::keyReleaseEvent(event);
+}
+
+void MpvD3dWidget::render_update(void *ctx)
+{
+    auto widget = static_cast<MpvD3dWidget *>(ctx);
+    QMetaObject::invokeMethod(widget, [widget]() {
+        widget->maybeUpdate();
+    });
+}
+
+void MpvD3dWidget::maybeUpdate()
+{
+    if (window()->isMinimized())
+        renderFrame();
+    else
+        update();
+}
+
+void MpvD3dWidget::self_playbackStarted()
+{
+    setDrawLogo(false);
+}
+#endif
 
 
 

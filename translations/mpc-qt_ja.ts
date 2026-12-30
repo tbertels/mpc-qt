@@ -356,28 +356,28 @@ Do you want to use it for &quot;%3&quot; instead?</source>
     <message>
         <source>OpenGL renderer: %1
 OpenGL version: %2</source>
-        <translation>OpenGL レンダラー : %1
+        <translation type="vanished">OpenGL レンダラー : %1
 OpenGL バージョン : %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation>OpenGL が利用できないため、MPC-QT で動画を再生できません。</translation>
+        <translation type="vanished">OpenGL が利用できないため、MPC-QT で動画を再生できません。</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
-        <translation>Windows on ARM デバイスでは、Microsoft が提供する無料の OpenCL、OpenGL、および Vulkan 互換パックが必要です。Microsoft Store からこれをインストールしたうえで、MPC-QT を再起動してください。</translation>
+        <translation type="vanished">Windows on ARM デバイスでは、Microsoft が提供する無料の OpenCL、OpenGL、および Vulkan 互換パックが必要です。Microsoft Store からこれをインストールしたうえで、MPC-QT を再起動してください。</translation>
     </message>
     <message>
         <source>Open Microsoft Store</source>
-        <translation>Microsoft Store を開く</translation>
+        <translation type="vanished">Microsoft Store を開く</translation>
     </message>
     <message>
         <source>Your graphics driver doesn&apos;t provide a usable version of OpenGL. Installing or updating the graphics driver usually fixes this.</source>
-        <translation>お使いのグラフィックスドライバーが、利用可能なバージョンの OpenGL を提供していません。グラフィックスドライバーをインストールまたは更新することで、通常はこの問題が解決します。</translation>
+        <translation type="vanished">お使いのグラフィックスドライバーが、利用可能なバージョンの OpenGL を提供していません。グラフィックスドライバーをインストールまたは更新することで、通常はこの問題が解決します。</translation>
     </message>
     <message>
         <source>none</source>
-        <translation>なし</translation>
+        <translation type="vanished">なし</translation>
     </message>
     <message>
         <source>Do not load file history, playlists, or favorites.</source>

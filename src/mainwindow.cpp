@@ -934,7 +934,11 @@ void MainWindow::setupMpvObject()
 {
     mpvObject_ = new MpvObject(this, textWindowTitle);
     mpvObject_->setHostWindow(mpvHost_);
+#ifdef Q_OS_WIN
+    setupMpvWidget(Helpers::D3d11Widget);
+#else
     setupMpvWidget(Helpers::GlWidget);
+#endif
     connect(mpvObject_, &MpvObject::logoSizeChanged,
             this, &MainWindow::setNoVideoSize);
     connect(mpvObject_, &MpvObject::subTextChanged,
@@ -965,6 +969,11 @@ void MainWindow::setupMpvWidget(Helpers::MpvWidgetType widgetType)
 
     if (embeddedBottomArea)
         reparentBottomArea(true);
+}
+
+void MainWindow::setMpvWidgetType(Helpers::MpvWidgetType widgetType)
+{
+    setupMpvWidget(widgetType);
 }
 
 void MainWindow::setupPlaylist()

@@ -348,28 +348,28 @@ Bunun yerine “%3” için kullanmak ister misiniz?</translation>
     <message>
         <source>OpenGL renderer: %1
 OpenGL version: %2</source>
-        <translation>OpenGL işleyicisi: %1
+        <translation type="vanished">OpenGL işleyicisi: %1
 OpenGL sürümü: %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation>OpenGL kullanılamadığından MPC-QT videoyu oynatamıyor.</translation>
+        <translation type="vanished">OpenGL kullanılamadığından MPC-QT videoyu oynatamıyor.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
-        <translation>ARM tabanlı Windows, Microsoft’un ücretsiz OpenCL, OpenGL ve OpenGL için Vulkan Uyumluluk Paketi’ne ihtiyaç duyar. Bunu Microsoft Store’dan yükleyin, ardından MPC-QT’yi yeniden başlatın.</translation>
+        <translation type="vanished">ARM tabanlı Windows, Microsoft’un ücretsiz OpenCL, OpenGL ve OpenGL için Vulkan Uyumluluk Paketi’ne ihtiyaç duyar. Bunu Microsoft Store’dan yükleyin, ardından MPC-QT’yi yeniden başlatın.</translation>
     </message>
     <message>
         <source>Open Microsoft Store</source>
-        <translation>Microsoft Store&apos;u aç</translation>
+        <translation type="vanished">Microsoft Store&apos;u aç</translation>
     </message>
     <message>
         <source>Your graphics driver doesn&apos;t provide a usable version of OpenGL. Installing or updating the graphics driver usually fixes this.</source>
-        <translation>Grafik sürücünüz, OpenGL&apos;in kullanılabilir bir sürümünü sağlamıyor. Grafik sürücüsünü yüklemek veya güncellemek genellikle bu sorunu çözer.</translation>
+        <translation type="vanished">Grafik sürücünüz, OpenGL&apos;in kullanılabilir bir sürümünü sağlamıyor. Grafik sürücüsünü yüklemek veya güncellemek genellikle bu sorunu çözer.</translation>
     </message>
     <message>
         <source>none</source>
-        <translation>hiçbiri</translation>
+        <translation type="vanished">hiçbiri</translation>
     </message>
     <message>
         <source>Do not load file history, playlists, or favorites.</source>

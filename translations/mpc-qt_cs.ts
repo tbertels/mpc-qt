@@ -352,28 +352,28 @@ Chcete ji přiřadit namísto k &quot;%3&quot;?</translation>
     <message>
         <source>OpenGL renderer: %1
 OpenGL version: %2</source>
-        <translation>OpenGL renderer: %1
+        <translation type="vanished">OpenGL renderer: %1
 OpenGL verze: %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation>MPC-QT nemůže přehrát video, jelikož OpenGL není dostupné.</translation>
+        <translation type="vanished">MPC-QT nemůže přehrát video, jelikož OpenGL není dostupné.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
-        <translation>Zařízení Windows na ARM potřebují bezplatný OpenCL, OpenGL, and Vulkan Compatibility Pack pro OpenGL od Microsoftu. Nainstalujte jej z Microsoft Store, a poté znovu spusťte MPC-QT.</translation>
+        <translation type="vanished">Zařízení Windows na ARM potřebují bezplatný OpenCL, OpenGL, and Vulkan Compatibility Pack pro OpenGL od Microsoftu. Nainstalujte jej z Microsoft Store, a poté znovu spusťte MPC-QT.</translation>
     </message>
     <message>
         <source>Open Microsoft Store</source>
-        <translation>Otevřít Microsoft Store</translation>
+        <translation type="vanished">Otevřít Microsoft Store</translation>
     </message>
     <message>
         <source>Your graphics driver doesn&apos;t provide a usable version of OpenGL. Installing or updating the graphics driver usually fixes this.</source>
-        <translation>Váš grafický ovladač neposkytuje použitelnou verzi OpenGL. Instalace nebo aktualizace grafického ovladače tento problém obvykle opraví.</translation>
+        <translation type="vanished">Váš grafický ovladač neposkytuje použitelnou verzi OpenGL. Instalace nebo aktualizace grafického ovladače tento problém obvykle opraví.</translation>
     </message>
     <message>
         <source>none</source>
-        <translation>žádný</translation>
+        <translation type="vanished">žádný</translation>
     </message>
     <message>
         <source>Do not load file history, playlists, or favorites.</source>

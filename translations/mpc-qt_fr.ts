@@ -356,28 +356,28 @@ Voulez-vous l&apos;utiliser pour &quot;%3&quot; à la place&#x202f;?</translatio
     <message>
         <source>OpenGL renderer: %1
 OpenGL version: %2</source>
-        <translation>Moteur de rendu OpenGL&#xa0;: %1
+        <translation type="vanished">Moteur de rendu OpenGL&#xa0;: %1
 Version d&apos;OpenGL&#xa0;: %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation>MPC-QT ne peut pas lire la vidéo car OpenGL n&apos;est pas disponible.</translation>
+        <translation type="vanished">MPC-QT ne peut pas lire la vidéo car OpenGL n&apos;est pas disponible.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
-        <translation>Les appareils Windows sur ARM ont besoin du pack de compatibilité gratuit OpenCL, OpenGL et Vulkan pour OpenGL. Installez-le à partir du Microsoft Store, puis relancez MPC-QT.</translation>
+        <translation type="vanished">Les appareils Windows sur ARM ont besoin du pack de compatibilité gratuit OpenCL, OpenGL et Vulkan pour OpenGL. Installez-le à partir du Microsoft Store, puis relancez MPC-QT.</translation>
     </message>
     <message>
         <source>Open Microsoft Store</source>
-        <translation>Ouvrir le Microsoft Store</translation>
+        <translation type="vanished">Ouvrir le Microsoft Store</translation>
     </message>
     <message>
         <source>Your graphics driver doesn&apos;t provide a usable version of OpenGL. Installing or updating the graphics driver usually fixes this.</source>
-        <translation>Votre pilote graphique ne fournit pas de version utilisable d&apos;OpenGL. L&apos;installation ou la mise à jour du pilote graphique corrige généralement cela.</translation>
+        <translation type="vanished">Votre pilote graphique ne fournit pas de version utilisable d&apos;OpenGL. L&apos;installation ou la mise à jour du pilote graphique corrige généralement cela.</translation>
     </message>
     <message>
         <source>none</source>
-        <translation>aucun</translation>
+        <translation type="vanished">aucun</translation>
     </message>
     <message>
         <source>Do not load file history, playlists, or favorites.</source>

@@ -344,28 +344,28 @@ Do you want to use it for &quot;%3&quot; instead?</source>
     <message>
         <source>OpenGL renderer: %1
 OpenGL version: %2</source>
-        <translation>Рендерер OpenGL: %1
+        <translation type="vanished">Рендерер OpenGL: %1
 Версия OpenGL: %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation>MPC-QT не может воспроизвести видео, поскольку OpenGL недоступен.</translation>
+        <translation type="vanished">MPC-QT не может воспроизвести видео, поскольку OpenGL недоступен.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
-        <translation>В Windows на устройствах ARM для OpenGL необходим бесплатный пакет совместимости OpenCL, OpenGL и Vulkan от Microsoft. Установите его из Microsoft Store, а затем снова запустите MPC-QT.</translation>
+        <translation type="vanished">В Windows на устройствах ARM для OpenGL необходим бесплатный пакет совместимости OpenCL, OpenGL и Vulkan от Microsoft. Установите его из Microsoft Store, а затем снова запустите MPC-QT.</translation>
     </message>
     <message>
         <source>Open Microsoft Store</source>
-        <translation>Открыть Microsoft Store</translation>
+        <translation type="vanished">Открыть Microsoft Store</translation>
     </message>
     <message>
         <source>Your graphics driver doesn&apos;t provide a usable version of OpenGL. Installing or updating the graphics driver usually fixes this.</source>
-        <translation>Ваш графический драйвер не предоставляет подходящую версию OpenGL. Обычно проблему можно решить, установив или обновив графический драйвер.</translation>
+        <translation type="vanished">Ваш графический драйвер не предоставляет подходящую версию OpenGL. Обычно проблему можно решить, установив или обновив графический драйвер.</translation>
     </message>
     <message>
         <source>none</source>
-        <translation>нет</translation>
+        <translation type="vanished">нет</translation>
     </message>
     <message>
         <source>Do not load file history, playlists, or favorites.</source>
