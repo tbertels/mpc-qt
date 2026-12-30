@@ -101,6 +101,7 @@ endif()
 
 if(WIN32)
     target_sources(mpc-qt PUBLIC
+        mpvd3dwidget.cpp mpvd3dwidget.h
         platform/devicemanager_win.cpp platform/devicemanager_win.h
         platform/screensaver_win.cpp platform/screensaver_win.h
     )
