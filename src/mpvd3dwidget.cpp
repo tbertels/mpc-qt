@@ -52,6 +52,16 @@ protected:
         logo->paint(this);
     }
 
+    bool nativeEvent(const QByteArray &eventType, void *message, qintptr *result) override
+    {
+        auto msg = static_cast<MSG *>(message);
+        if (msg->message == WM_NCHITTEST) {
+            *result = HTTRANSPARENT;
+            return true;
+        }
+        return QWidget::nativeEvent(eventType, message, result);
+    }
+
 private:
     LogoDrawer *logo;
 };
