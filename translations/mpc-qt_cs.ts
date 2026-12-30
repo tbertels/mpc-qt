@@ -338,6 +338,10 @@ Chcete ji přiřadit namísto k &quot;%3&quot;?</translation>
         <translation>URL adresy k otevření (volitelně).</translation>
     </message>
     <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>Uložit snímek</translation>
     </message>
@@ -357,7 +361,7 @@ OpenGL verze: %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation type="vanished">MPC-QT nemůže přehrát video, jelikož OpenGL není dostupné.</translation>
+        <translation>MPC-QT nemůže přehrát video, jelikož OpenGL není dostupné.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
@@ -2180,7 +2184,7 @@ No action will be triggered.</source>
     <name>MpvGlWidget</name>
     <message>
         <source>unknown</source>
-        <translation>neznámý</translation>
+        <translation type="vanished">neznámý</translation>
     </message>
 </context>
 <context>

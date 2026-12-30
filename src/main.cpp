@@ -14,6 +14,7 @@
 #include <QStyleFactory>
 #include <QLockFile>
 #include <QThread>
+#include <QMessageBox>
 #include <QUrl>
 #ifdef HAVE_BOOST
 #include <boost/stacktrace.hpp>
@@ -111,6 +112,8 @@ int main(int argc, char *argv[])
         raiseWindow();
         return 0;
     }
+    if (!f.checkRendererPreference())
+        return 0;
     f.init();
     try {
         return f.run();
@@ -461,6 +464,27 @@ int Flow::run()
 bool Flow::earlyQuit()
 {
     return programMode == EarlyQuitMode;
+}
+
+bool Flow::checkRendererPreference()
+{
+    if (!Platform::isWindows || settings.value("tweaksUseD3d11", true).toBool())
+        return true;
+
+    if (MpvGlWidget::checkOpenGL())
+        return true;
+
+    QMessageBox box;
+    box.setIcon(QMessageBox::Warning);
+    box.setWindowTitle("MPC-QT");
+    settings["tweaksUseD3d11"] = true;
+    writeConfig(true);
+    box.setText(Flow::tr("MPC-QT can't play video because OpenGL isn't available."));
+    box.setInformativeText(
+        Flow::tr("Direct3D11 rendering has been enabled. Restart MPC-QT to use it."));
+    box.setStandardButtons(QMessageBox::Close);
+    box.exec();
+    return false;
 }
 
 void Flow::earlyPlatformOverride()

@@ -334,6 +334,10 @@ Bunun yerine “%3” için kullanmak ister misiniz?</translation>
         <translation>Açılacak URL, isteğe bağlı.</translation>
     </message>
     <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>Görseli Kaydet</translation>
     </message>
@@ -353,7 +357,7 @@ OpenGL sürümü: %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation type="vanished">OpenGL kullanılamadığından MPC-QT videoyu oynatamıyor.</translation>
+        <translation>OpenGL kullanılamadığından MPC-QT videoyu oynatamıyor.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
@@ -2184,7 +2188,7 @@ Herhangi bir eylem tetiklenmeyecek.</translation>
     <name>MpvGlWidget</name>
     <message>
         <source>unknown</source>
-        <translation>bilinmeyen</translation>
+        <translation type="vanished">bilinmeyen</translation>
     </message>
 </context>
 <context>

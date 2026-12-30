@@ -330,6 +330,14 @@ Voleu utilitzar-lo en comptes per &quot;%3&quot;?</translation>
         <translation>URLs a obrir, opcionalment.</translation>
     </message>
     <message>
+        <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>Desar imatge</translation>
     </message>
@@ -2128,13 +2136,6 @@ No s&apos;activarà cap acció.</translation>
     <message>
         <source>Twice</source>
         <translation>Dues vegades</translation>
-    </message>
-</context>
-<context>
-    <name>MpvGlWidget</name>
-    <message>
-        <source>unknown</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

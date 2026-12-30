@@ -273,9 +273,8 @@ public:
     explicit MpvGlWidget(MpvObject *object, QWidget *parent = nullptr);
     ~MpvGlWidget();
 
-    // Checks that a usable OpenGL context can be created, logging the OpenGL
-    // renderer and version, and optionally returning them.
-    static bool checkOpenGL(QString *renderer = nullptr, QString *version = nullptr);
+    // Checks that a usable OpenGL context can be created.
+    static bool checkOpenGL();
 
     QWidget *self() override;
     void initMpv() override;

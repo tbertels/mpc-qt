@@ -334,6 +334,14 @@ Do you want to use it for &quot;%3&quot; instead?</source>
         <translation>முகவரி கள் திறக்க, விருப்பமாக.</translation>
     </message>
     <message>
+        <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>படத்தை சேமிக்கவும்</translation>
     </message>
@@ -2152,13 +2160,6 @@ No action will be triggered.</source>
     <message>
         <source>Twice</source>
         <translation>இரண்டு முறை</translation>
-    </message>
-</context>
-<context>
-    <name>MpvGlWidget</name>
-    <message>
-        <source>unknown</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

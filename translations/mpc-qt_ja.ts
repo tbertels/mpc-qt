@@ -342,6 +342,10 @@ Do you want to use it for &quot;%3&quot; instead?</source>
         <translation>開くURL(任意)。</translation>
     </message>
     <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>画像の保存</translation>
     </message>
@@ -361,7 +365,7 @@ OpenGL バージョン : %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation type="vanished">OpenGL が利用できないため、MPC-QT で動画を再生できません。</translation>
+        <translation>OpenGL が利用できないため、MPC-QT で動画を再生できません。</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
@@ -2204,7 +2208,7 @@ No action will be triggered.</source>
     <name>MpvGlWidget</name>
     <message>
         <source>unknown</source>
-        <translation>不明</translation>
+        <translation type="vanished">不明</translation>
     </message>
 </context>
 <context>

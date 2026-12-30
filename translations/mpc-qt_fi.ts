@@ -322,6 +322,14 @@ Haluatko käyttää sitä sen sijaan komennolle &quot;%3&quot;?</translation>
         <translation>URL-osoitteet avattavaksi, valinnaisesti.</translation>
     </message>
     <message>
+        <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>Tallenna kuva</translation>
     </message>
@@ -1984,13 +1992,6 @@ Mitään toimintoa ei suoriteta.</translation>
     <message>
         <source>Twice</source>
         <translation>Kahdesti</translation>
-    </message>
-</context>
-<context>
-    <name>MpvGlWidget</name>
-    <message>
-        <source>unknown</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

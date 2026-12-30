@@ -330,6 +330,10 @@ Do you want to use it for &quot;%3&quot; instead?</source>
         <translation>Ссылки для открытия, по желанию.</translation>
     </message>
     <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>Сохранить изображение</translation>
     </message>
@@ -349,7 +353,7 @@ OpenGL version: %2</source>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation type="vanished">MPC-QT не может воспроизвести видео, поскольку OpenGL недоступен.</translation>
+        <translation>MPC-QT не может воспроизвести видео, поскольку OpenGL недоступен.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
@@ -2140,7 +2144,7 @@ No action will be triggered.</source>
     <name>MpvGlWidget</name>
     <message>
         <source>unknown</source>
-        <translation>неизвестно</translation>
+        <translation type="vanished">неизвестно</translation>
     </message>
 </context>
 <context>

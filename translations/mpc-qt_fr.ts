@@ -342,6 +342,10 @@ Voulez-vous l&apos;utiliser pour &quot;%3&quot; à la place&#x202f;?</translatio
         <translation>URLs à ouvrir, facultatif.</translation>
     </message>
     <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>Enregistrer l&apos;image</translation>
     </message>
@@ -361,7 +365,7 @@ Version d&apos;OpenGL&#xa0;: %2</translation>
     </message>
     <message>
         <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
-        <translation type="vanished">MPC-QT ne peut pas lire la vidéo car OpenGL n&apos;est pas disponible.</translation>
+        <translation>MPC-QT ne peut pas lire la vidéo car OpenGL n&apos;est pas disponible.</translation>
     </message>
     <message>
         <source>Windows on ARM devices need Microsoft&apos;s free OpenCL, OpenGL, and Vulkan Compatibility Pack for OpenGL. Install it from the Microsoft Store, then start MPC-QT again.</source>
@@ -2140,7 +2144,7 @@ Aucune action ne sera déclenchée.</translation>
     <name>MpvGlWidget</name>
     <message>
         <source>unknown</source>
-        <translation>inconnu</translation>
+        <translation type="vanished">inconnu</translation>
     </message>
 </context>
 <context>

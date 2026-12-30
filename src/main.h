@@ -36,6 +36,7 @@ public:
 
     void parseArgs();
     void detectMode();
+    bool checkRendererPreference();
     void init();
     int run();
     bool earlyQuit();

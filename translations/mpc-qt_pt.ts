@@ -341,6 +341,14 @@ Do you want to use it for &quot;%3&quot; instead?</source>
         <translation>URLs para abrir, opcionalmente.</translation>
     </message>
     <message>
+        <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>Gravar imagem</translation>
     </message>
@@ -2149,13 +2157,6 @@ No action will be triggered.</source>
     </message>
     <message>
         <source>Twice</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>MpvGlWidget</name>
-    <message>
-        <source>unknown</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

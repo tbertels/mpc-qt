@@ -334,6 +334,14 @@ Apakah Anda ingin menggunakannya untuk &quot;%3&quot;?</translation>
         <translation>Tautan untuk membuka, opsional.</translation>
     </message>
     <message>
+        <source>MPC-QT can&apos;t play video because OpenGL isn&apos;t available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direct3D11 rendering has been enabled. Restart MPC-QT to use it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Save Image</source>
         <translation>Simpan Gambar</translation>
     </message>
@@ -2108,13 +2116,6 @@ Tidak ada tindakan yang akan dipicu.</translation>
     <message>
         <source>Twice</source>
         <translation>Dua Kali</translation>
-    </message>
-</context>
-<context>
-    <name>MpvGlWidget</name>
-    <message>
-        <source>unknown</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
