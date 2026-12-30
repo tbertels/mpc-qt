@@ -332,7 +332,8 @@ void Flow::init() {
 
     // Create our windows
     Logger::log(logModule, "creating main window");
-    mainWindow = new MainWindow();
+    mainWindow = new MainWindow(
+        nullptr, settings.value("tweaksUseD3d11", true).toBool());
     Logger::setMainWindow(mainWindow);
     Logger::log(logModule, "creating playback manager");
     playbackManager = new PlaybackManager(this);

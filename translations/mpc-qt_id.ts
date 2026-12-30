@@ -4833,6 +4833,10 @@ file media yang diputar</translation>
         <source> min</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Use Direct3D11 rendering (restart required)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>StatusTime</name>

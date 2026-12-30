@@ -5075,6 +5075,10 @@ yeni bir &amp;oynatıcı aç</translation>
         <source> min</source>
         <translation> dak.</translation>
     </message>
+    <message>
+        <source>Use Direct3D11 rendering (restart required)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>StatusTime</name>

@@ -8196,20 +8196,30 @@ media file played</string>
             </widget>
            </item>
            <item row="10" column="0" colspan="2">
+            <widget class="QCheckBox" name="tweaksUseD3d11">
+             <property name="text">
+              <string>Use Direct3D11 rendering (restart required)</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="11" column="0" colspan="2">
             <widget class="QCheckBox" name="tweaksMpvMouseEvents">
              <property name="text">
               <string>Send mouse events to mpv</string>
              </property>
             </widget>
            </item>
-           <item row="11" column="0" colspan="2">
+           <item row="12" column="0" colspan="2">
             <widget class="QCheckBox" name="tweaksMpvKeyEvents">
              <property name="text">
               <string>Send key events to mpv</string>
              </property>
             </widget>
            </item>
-           <item row="12" column="0">
+           <item row="13" column="0">
             <layout class="QHBoxLayout" name="tweaksVideoPreviewLayout">
              <item>
               <widget class="QCheckBox" name="tweaksVideoPreview">
@@ -8242,7 +8252,7 @@ media file played</string>
              </item>
             </layout>
            </item>
-           <item row="15" column="0" colspan="2">
+           <item row="16" column="0" colspan="2">
             <layout class="QHBoxLayout" name="tweaksTimeTooltipLayout" stretch="0,0">
              <item>
               <widget class="QCheckBox" name="tweaksTimeTooltip">
@@ -8279,14 +8289,14 @@ media file played</string>
              </item>
             </layout>
            </item>
-           <item row="16" column="0" colspan="2">
+           <item row="17" column="0" colspan="2">
             <widget class="QCheckBox" name="tweaksOsdTimerOnSeek">
              <property name="text">
               <string>Show OSD timer on seek</string>
              </property>
             </widget>
            </item>
-           <item row="18" column="0" colspan="2">
+           <item row="19" column="0" colspan="2">
             <layout class="QHBoxLayout" name="tweaksOsdFontLayout" stretch="0,1,0">
              <item>
               <widget class="QCheckBox" name="tweaksOsdFontChkBox">
@@ -8341,7 +8351,7 @@ media file played</string>
              </item>
             </layout>
            </item>
-           <item row="19" column="0" colspan="2">
+           <item row="20" column="0" colspan="2">
             <layout class="QHBoxLayout" name="tweaksMpvOptionsFileLayout" stretch="0,1,0">
              <item>
               <widget class="QCheckBox" name="tweaksMpvOptionsFileChkBox">
@@ -8387,7 +8397,7 @@ media file played</string>
              </item>
             </layout>
            </item>
-           <item row="20" column="0" colspan="2">
+           <item row="21" column="0" colspan="2">
             <layout class="QHBoxLayout" name="tweaksMpvOptionsLayout" stretch="0,1">
              <item>
               <widget class="QCheckBox" name="tweaksMpvOptionsChkBox">

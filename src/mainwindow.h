@@ -31,7 +31,7 @@ private:
                      OnTopForVideos };
 
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(QWidget *parent = nullptr, bool useD3d11 = true);
     ~MainWindow();
 
     MpvObject *mpvObject();
@@ -540,6 +540,7 @@ private:
     QMenu *subsMenu = nullptr;
     QMenu *muteMenu = nullptr;
 
+    bool useD3d11_ = true;
     bool freestanding_ = false;
     bool closeToTray = false;
     bool minimizeToTray = false;

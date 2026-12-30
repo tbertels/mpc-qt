@@ -5083,6 +5083,10 @@ uppspelad mediefil</translation>
         <source> min</source>
         <translation> min</translation>
     </message>
+    <message>
+        <source>Use Direct3D11 rendering (restart required)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>StatusTime</name>

@@ -512,6 +512,7 @@ void SettingsWindow::setupUnimplementedWidgets()
 
     ui->tweaksShowChapterMarks->setVisible(false);
     ui->tweaksPreferWayland->setVisible(Platform::isUnix);
+    ui->tweaksUseD3d11->setVisible(Platform::isWindows);
 
     ui->miscExportKeys->setVisible(false);
     ui->miscExportSettings->setVisible(false);

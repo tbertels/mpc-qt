@@ -5111,6 +5111,10 @@ media file played</source>
         <source> min</source>
         <translation> 分</translation>
     </message>
+    <message>
+        <source>Use Direct3D11 rendering (restart required)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>StatusTime</name>

@@ -33,9 +33,10 @@ static constexpr char mpcQtIconPath[] = ":/images/icon/io.github.mpc_qt.mpc-qt.s
 static constexpr char tinyIconPath[] = ":/images/icon/tinyicon.svg";
 
 
-MainWindow::MainWindow(QWidget *parent) :
+MainWindow::MainWindow(QWidget *parent, bool useD3d11) :
     QMainWindow(parent),
-    ui(new Ui::MainWindow)
+    ui(new Ui::MainWindow),
+    useD3d11_(useD3d11)
 {
     Logger::log(logModule, "creating ui");
     ui->setupUi(this);
@@ -935,7 +936,7 @@ void MainWindow::setupMpvObject()
     mpvObject_ = new MpvObject(this, textWindowTitle);
     mpvObject_->setHostWindow(mpvHost_);
 #ifdef Q_OS_WIN
-    setupMpvWidget(Helpers::D3d11Widget);
+    setupMpvWidget(useD3d11_ ? Helpers::D3d11Widget : Helpers::GlWidget);
 #else
     setupMpvWidget(Helpers::GlWidget);
 #endif
