@@ -934,7 +934,7 @@ void MainWindow::setupMpvObject()
 {
     mpvObject_ = new MpvObject(this, textWindowTitle);
     mpvObject_->setHostWindow(mpvHost_);
-    setupMpvWidget(Helpers::GlCbWidget);
+    setupMpvWidget(Helpers::GlWidget);
     connect(mpvObject_, &MpvObject::logoSizeChanged,
             this, &MainWindow::setNoVideoSize);
     connect(mpvObject_, &MpvObject::subTextChanged,

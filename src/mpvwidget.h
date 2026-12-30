@@ -310,8 +310,8 @@ private:
 };
 
 
-// FIXME: implement MpvVulkanCbWidget
-using MpvVulkanCbWidget = MpvGlWidget;
+// FIXME: implement MpvVulkanWidget
+using MpvVulkanWidget = MpvGlWidget;
 
 // FIXME: implement MpvEmbedWidget
 using MpvEmbedWidget = MpvGlWidget;

@@ -263,11 +263,11 @@ void MpvObject::setWidgetType(Helpers::MpvWidgetType widgetType, MpvWidgetInterf
     case Helpers::EmbedWidget:
         widget = new MpvEmbedWidget(this);
         break;
-    case Helpers::GlCbWidget:
+    case Helpers::GlWidget:
         widget = new MpvGlWidget(this);
         break;
-    case Helpers::VulkanCbWidget:
-        widget = new MpvVulkanCbWidget(this);
+    case Helpers::VulkanWidget:
+        widget = new MpvVulkanWidget(this);
         break;
     case Helpers::CustomWidget:
         widget = customWidget;

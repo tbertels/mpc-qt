@@ -520,7 +520,7 @@ private:
     MpvObject *mpvObject_ = nullptr;
     QWidget *mpvw = nullptr;
     QWidget *alwaysOnTopWindow = nullptr;
-    //MpvGlCbWidget *mpvw = nullptr;
+    //MpvGlWidget *mpvw = nullptr;
     MediaSlider *positionSlider_ = nullptr;
     VolumeSlider *volumeSlider_ = nullptr;
     VideoPreview *videoPreview = nullptr;
