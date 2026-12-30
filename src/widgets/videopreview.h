@@ -6,7 +6,7 @@
 
 class VideoPreview : public QWidget {
     public:
-        explicit VideoPreview(QWidget *parent = nullptr);
+        explicit VideoPreview(QWidget *parent, bool useD3d11);
         ~VideoPreview();
         void openFile(const QUrl &fileUrl);
         void updatePalette();
@@ -26,6 +26,7 @@ class VideoPreview : public QWidget {
         double aspectRatio = 0;
         bool aspectRatioSet = false;
         bool shouldBeShown = false;
+        bool shadowEnabled = false;
         QPoint previewBottomLeft;
     };
     

@@ -2238,7 +2238,7 @@ void MainWindow::setBottomAreaHideTime(int milliseconds)
 void MainWindow::setVideoPreview(bool enable, int heightPercent)
 {
     if (!videoPreview && enable) {
-        videoPreview = new VideoPreview(this);
+        videoPreview = new VideoPreview(this, Platform::isWindows && useD3d11_);
         setVideoPreviewItem(currentFile);
     }
     else if (videoPreview && !enable) {

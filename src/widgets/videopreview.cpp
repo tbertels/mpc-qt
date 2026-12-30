@@ -7,15 +7,18 @@ static constexpr int previewMarginX = 20;
 static constexpr int labelHeight = 20;
 static constexpr int shadowMargin = 8;
 
-VideoPreview::VideoPreview(QWidget *parent) : QWidget(parent)
+VideoPreview::VideoPreview(QWidget *parent, bool useD3d11) : QWidget(parent)
 {
     mpv = new MpvObject(this);
     videoContainer = new QWidget(parent);
-    auto *shadow = new QGraphicsDropShadowEffect(videoContainer);
-    shadow->setBlurRadius(40);
-    shadow->setOffset(0);
-    shadow->setColor(QColor(0, 0, 0));
-    videoContainer->setGraphicsEffect(shadow);
+    shadowEnabled = !useD3d11;
+    if (!useD3d11) {
+        auto *shadow = new QGraphicsDropShadowEffect(videoContainer);
+        shadow->setBlurRadius(40);
+        shadow->setOffset(0);
+        shadow->setColor(QColor(0, 0, 0));
+        videoContainer->setGraphicsEffect(shadow);
+    }
 
     videoWidget = new MpvGlWidget(mpv, videoContainer);
     mpv->setWidgetType(Helpers::CustomWidget, videoWidget);
@@ -107,12 +110,13 @@ void VideoPreview::updateWidth(double newAspect)
     aspectRatio = newAspect;
     double dpr = devicePixelRatioF();
     int newWidth = floor(round(videoWidget->height() * dpr) * newAspect) / dpr;
+    int margin = shadowEnabled ? shadowMargin : 0;
     videoWidget->setFixedWidth(newWidth);
     textLabel->setFixedSize(newWidth, labelHeight);
-    videoWidget->move(0, shadowMargin);
-    textLabel->move(0, shadowMargin + videoWidget->height());
+    videoWidget->move(0, margin);
+    textLabel->move(0, margin + videoWidget->height());
     videoContainer->setFixedSize(newWidth,
-                                 videoWidget->height() + labelHeight + shadowMargin * 2);
+                                 videoWidget->height() + labelHeight + margin * 2);
     aspectRatioSet = true;
     if (shouldBeShown)
         show();
